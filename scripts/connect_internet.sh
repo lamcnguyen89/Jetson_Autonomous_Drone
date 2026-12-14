@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restore Wi-Fi and automatic time synchronization after offline operation.
+# Restore Wi-Fi after offline operation.
 
 load_wifi_settings() {
     local settings
@@ -106,7 +106,7 @@ main() {
 
     (( EUID == 0 )) || { echo "Run this script with sudo." >&2; exit 1; }
     local command
-    for command in nmcli rfkill timedatectl python3; do
+    for command in nmcli rfkill python3; do
         command -v "$command" >/dev/null || {
             echo "Required command is missing: $command" >&2
             exit 1
@@ -116,14 +116,11 @@ main() {
         echo "Run in a terminal for Wi-Fi credential prompts." >&2
         exit 1
     }
-    # Reject invalid configuration before changing NTP or radio state.
+    # Reject invalid configuration before changing radio state.
     load_wifi_settings
 
-    echo "Enabling automatic time synchronization (NTP)..."
-    timedatectl set-ntp true
-
     connect_wifi
-    echo "Connected. NTP is enabled; synchronization may take time."
+    echo "Connected."
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then

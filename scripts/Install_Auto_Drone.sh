@@ -279,7 +279,6 @@ echo "Verified $SERVICE_USER can read/write $MAVLINK_PORT."
 # validation succeeds so a failed preparation leaves existing services intact.
 conflicting_units=(
     dynamic_drone_target.service
-    compact-vla-clock.service
     compact-vla-drone.service
     compact-vla-server.service
     luxonis-rlds-recorder.service
